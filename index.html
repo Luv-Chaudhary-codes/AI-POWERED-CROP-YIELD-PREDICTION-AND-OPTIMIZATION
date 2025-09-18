@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kisan Mitra - AI Crop Advisor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">🌱 Kisan Mitra</div>
+    <div class="actions">
+      <button onclick="toggleForm()">Field Form</button>
+      <button onclick="predict()">Quick Predict</button>
+      <button onclick="toggleSidebar()">Insights</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="chat-section">
+      <div id="chatbox">
+        <div class="bot message">👋 Namaste! I'm Kisan Mitra — your AI Crop Advisor. Tell me about your field.</div>
+      </div>
+
+      <div class="input-area">
+        <input type="text" id="userInput" placeholder="Type your message...">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </section>
+
+    <aside id="sidebar" class="hidden">
+      <h3>📊 Prediction History</h3>
+      <ul id="history"></ul>
+      <h3>🌦 Optimization Tips</h3>
+      <ul>
+        <li>💧 Use drip irrigation to save water.</li>
+        <li>🧪 Regular soil testing improves accuracy.</li>
+        <li>☀️ Monitor local weather for irrigation planning.</li>
+        <li>🌿 Add organic compost to enrich soil.</li>
+      </ul>
+    </aside>
+
+    <div id="fieldForm" class="hidden">
+      <h3>Field Form</h3>
+      <label>Soil Type:
+        <select id="soilType">
+          <option>Loam</option>
+          <option>Clay</option>
+          <option>Sand</option>
+          <option>Silt</option>
+          <option>Peat</option>
+        </select>
+      </label>
+      <label>Soil pH: <input type="number" id="ph" step="0.1" value="6.5"></label>
+      <label>Moisture %: <input type="number" id="moisture" value="50"></label>
+      <label>Crop:
+        <select id="crop">
+          <option>Wheat</option>
+          <option>Rice</option>
+          <option>Maize</option>
+          <option>Soybean</option>
+          <option>Cotton</option>
+          <option>Pulses</option>
+          <option>Vegetables</option>
+        </select>
+      </label>
+      <label>Area (hectares): <input type="number" id="area" value="1"></label>
+      <label>Temperature (°C): <input type="number" id="temp" value="28"></label>
+      <label>Rainfall (mm): <input type="number" id="rainfall" value="100"></label>
+      <label>Fertilizer:
+        <select id="fertilizer">
+          <option>Urea</option>
+          <option>NPK</option>
+          <option>Compost</option>
+          <option>None</option>
+        </select>
+      </label>
+      <div class="form-actions">
+        <button onclick="predict()">Predict</button>
+        <button onclick="toggleForm()">Close</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Built for demo • Replace logic with AI backend for real predictions.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
